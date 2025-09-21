@@ -1,0 +1,775 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #F0E68C 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Cielo con estrellas */
+.sky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite;
+}
+
+.star:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.star:nth-child(2) { top: 30%; left: 80%; animation-delay: 0.5s; }
+.star:nth-child(3) { top: 60%; left: 20%; animation-delay: 1s; }
+.star:nth-child(4) { top: 80%; left: 70%; animation-delay: 1.5s; }
+.star:nth-child(5) { top: 40%; left: 50%; animation-delay: 2s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Mensaje principal */
+.message-container {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    margin-bottom: 50px;
+    animation: fadeInUp 2s ease-out;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: #FFD700;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+    margin-bottom: 15px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.date {
+    font-size: 1.8rem;
+    color: #2F4F4F;
+    margin-bottom: 25px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+.message {
+    font-size: 1.3rem;
+    color: #2F4F4F;
+    max-width: 700px;
+    line-height: 1.8;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+/* Reproductor de música */
+.music-player {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.music-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.music-icon:hover {
+    transform: scale(1.1);
+}
+
+.music-icon:active {
+    transform: scale(0.95);
+}
+
+.music-disc {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #333, #666, #333);
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    animation: discRotate 3s linear infinite;
+    margin-bottom: 8px;
+}
+
+.disc-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    background: #FFD700;
+    border-radius: 50%;
+    box-shadow: inset 0 0 3px rgba(0,0,0,0.5);
+}
+
+.disc-grooves {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.disc-grooves::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.disc-grooves::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.music-text {
+    font-size: 0.9rem;
+    color: #2F4F4F;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+@keyframes discRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from { text-shadow: 3px 3px 6px rgba(0,0,0,0.4), 0 0 15px #FFD700; }
+    to { text-shadow: 3px 3px 6px rgba(0,0,0,0.4), 0 0 25px #FFD700, 0 0 35px #FFD700; }
+}
+
+/* Contenedor del ramo */
+.bouquet-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+    z-index: 5;
+}
+
+/* Barra colgante */
+.bouquet-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 8px;
+    background: linear-gradient(45deg, #FF69B4, #FF1493, #FF69B4);
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    z-index: 20;
+}
+
+.bouquet-container::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(45deg, #FF69B4, #FF1493);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    z-index: 21;
+}
+
+.bouquet-wrapper {
+    position: relative;
+    width: 250px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+/* Papel del ramo */
+.bouquet-wrapper::before {
+    content: '';
+    position: absolute;
+    bottom: -6px; /* ajustado para abrazar tallos */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 100px;
+    background: linear-gradient(135deg, #F5F5DC, #E6E6FA, #F0E68C);
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    z-index: 1;
+    border: 2px solid rgba(255,255,255,0.8);
+}
+
+.bouquet-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: -14px; /* ajustado para alineación */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 120px;
+    background: linear-gradient(135deg, #FFF8DC, #F0E68C, #E6E6FA);
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 0;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+.bouquet {
+    position: relative;
+    width: 250px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Girasoles */
+.sunflower {
+    position: absolute;
+    top: 60px; /* bajamos todas las flores para alinearlas con la barra */
+    animation: gentleSway 6s ease-in-out infinite;
+}
+
+.center-sunflower {
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    animation-delay: 0s;
+}
+
+.left-sunflower {
+    left: 38%;
+    transform: translateX(-50%) rotate(-15deg);
+    z-index: 8;
+    animation-delay: 2s;
+}
+
+.right-sunflower {
+    left: 62%;
+    transform: translateX(-50%) rotate(15deg);
+    z-index: 8;
+    animation-delay: 4s;
+}
+
+.back-sunflower {
+    left: 50%;
+    top: 90px; /* detrás y un poco más abajo */
+    transform: translateX(-50%) scale(0.75);
+    z-index: 5;
+    animation-delay: 6s;
+}
+
+/* Tallo */
+.stem {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 100px;
+    background: linear-gradient(to bottom, #228B22, #32CD32, #90EE90);
+    border-radius: 2px;
+    box-shadow: 1px 0 2px rgba(0,0,0,0.2);
+    z-index: 1;
+    animation: stemSway 6s ease-in-out infinite;
+}
+
+/* Hojas */
+.leaves {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.leaf {
+    position: absolute;
+    width: 20px;
+    height: 12px;
+    background: linear-gradient(45deg, #32CD32, #228B22, #90EE90);
+    border-radius: 0 100% 0 100%;
+    animation: leafSway 5s ease-in-out infinite;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.leaf-1 {
+    left: -12px;
+    transform: rotate(-35deg);
+    animation-delay: 1s;
+}
+
+.leaf-2 {
+    right: -12px;
+    transform: rotate(35deg);
+    animation-delay: 3s;
+}
+
+.leaf-3 {
+    left: -5px;
+    top: 8px;
+    transform: rotate(-20deg) scale(0.7);
+    animation-delay: 5s;
+}
+
+/* Cabeza de la flor */
+.flower-head {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    z-index: 3;
+}
+
+/* Pétalos del girasol */
+.flower-head .petal {
+    position: absolute;
+    width: 18px;
+    height: 30px;
+    background: linear-gradient(45deg, #FFD700, #FFA500, #FF8C00, #FFD700);
+    border-radius: 50% 0 50% 0;
+    transform-origin: center bottom;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 165, 0, 0.3);
+    animation: petalGlow 4s ease-in-out infinite;
+}
+
+@keyframes petalGlow {
+    0%, 100% { 
+        box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        filter: brightness(1);
+    }
+    50% { 
+        box-shadow: 2px 2px 8px rgba(255, 165, 0, 0.4);
+        filter: brightness(1.1);
+    }
+}
+
+/* Posicionamiento de pétalos */
+.flower-head .petal:nth-child(1) { transform: translateX(-50%) rotate(0deg) translateY(15px); }
+.flower-head .petal:nth-child(2) { transform: translateX(-50%) rotate(15deg) translateY(15px); }
+.flower-head .petal:nth-child(3) { transform: translateX(-50%) rotate(30deg) translateY(15px); }
+.flower-head .petal:nth-child(4) { transform: translateX(-50%) rotate(45deg) translateY(15px); }
+.flower-head .petal:nth-child(5) { transform: translateX(-50%) rotate(60deg) translateY(15px); }
+.flower-head .petal:nth-child(6) { transform: translateX(-50%) rotate(75deg) translateY(15px); }
+.flower-head .petal:nth-child(7) { transform: translateX(-50%) rotate(90deg) translateY(15px); }
+.flower-head .petal:nth-child(8) { transform: translateX(-50%) rotate(105deg) translateY(15px); }
+.flower-head .petal:nth-child(9) { transform: translateX(-50%) rotate(120deg) translateY(15px); }
+.flower-head .petal:nth-child(10) { transform: translateX(-50%) rotate(135deg) translateY(15px); }
+.flower-head .petal:nth-child(11) { transform: translateX(-50%) rotate(150deg) translateY(15px); }
+.flower-head .petal:nth-child(12) { transform: translateX(-50%) rotate(165deg) translateY(15px); }
+.flower-head .petal:nth-child(13) { transform: translateX(-50%) rotate(180deg) translateY(15px); }
+.flower-head .petal:nth-child(14) { transform: translateX(-50%) rotate(195deg) translateY(15px); }
+.flower-head .petal:nth-child(15) { transform: translateX(-50%) rotate(210deg) translateY(15px); }
+.flower-head .petal:nth-child(16) { transform: translateX(-50%) rotate(225deg) translateY(15px); }
+.flower-head .petal:nth-child(17) { transform: translateX(-50%) rotate(240deg) translateY(15px); }
+.flower-head .petal:nth-child(18) { transform: translateX(-50%) rotate(255deg) translateY(15px); }
+.flower-head .petal:nth-child(19) { transform: translateX(-50%) rotate(270deg) translateY(15px); }
+.flower-head .petal:nth-child(20) { transform: translateX(-50%) rotate(285deg) translateY(15px); }
+.flower-head .petal:nth-child(21) { transform: translateX(-50%) rotate(300deg) translateY(15px); }
+.flower-head .petal:nth-child(22) { transform: translateX(-50%) rotate(315deg) translateY(15px); }
+.flower-head .petal:nth-child(23) { transform: translateX(-50%) rotate(330deg) translateY(15px); }
+.flower-head .petal:nth-child(24) { transform: translateX(-50%) rotate(345deg) translateY(15px); }
+
+/* Centro del girasol */
+.flower-head .center {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #8B4513, #654321, #8B4513, #654321);
+    border-radius: 50%;
+    z-index: 4;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.4), 0 0 5px rgba(139, 69, 19, 0.4);
+    border: 1px solid #654321;
+    animation: centerPulse 3s ease-in-out infinite;
+}
+
+@keyframes centerPulse {
+    0%, 100% { 
+        box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4), 0 0 8px rgba(139, 69, 19, 0.4);
+        transform: translate(-50%, 50%) scale(1);
+    }
+    50% { 
+        box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4), 0 0 12px rgba(139, 69, 19, 0.6);
+        transform: translate(-50%, 50%) scale(1.05);
+    }
+}
+
+/* Cinta decorativa */
+.ribbon {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 10px;
+    background: linear-gradient(45deg, #FF69B4, #FF1493, #FF69B4);
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 15;
+}
+
+.ribbon-tie {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(45deg, #FF69B4, #FF1493);
+    border-radius: 50% 0 50% 0;
+    transform: translateX(-50%) rotate(45deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Animaciones */
+@keyframes gentleSway {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-50%) rotate(1deg); }
+    75% { transform: translateX(-50%) rotate(-1deg); }
+}
+
+@keyframes stemSway {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    50% { transform: translateX(-50%) rotate(0.5deg); }
+}
+
+@keyframes leafSway {
+    0%, 100% { transform: rotate(var(--rotation, 0deg)) scale(1); }
+    50% { transform: rotate(var(--rotation, 0deg)) scale(1.05); }
+}
+
+
+
+/* Corazones flotantes */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.heart {
+    position: absolute;
+    left: var(--x);
+    top: 100%;
+    font-size: 2rem;
+    color: #FF69B4;
+    animation: heartFloat 6s linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+        transform: translateY(-10vh) scale(1);
+    }
+    90% {
+        opacity: 1;
+        transform: translateY(-90vh) scale(1);
+    }
+    100% {
+        transform: translateY(-100vh) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Mensaje final */
+.final-message {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    margin-top: 50px;
+    animation: fadeInUp 2s ease-out 3s both;
+}
+
+.final-message p {
+    font-size: 1.2rem;
+    color: #2F4F4F;
+    margin: 8px 0;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    font-weight: 500;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #FFD700;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Partículas de clic */
+.particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #FFD700;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    animation: particleExplode 1s ease-out forwards;
+}
+
+@keyframes particleExplode {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 3rem;
+    }
+    
+    .date {
+        font-size: 1.4rem;
+    }
+    
+    .message {
+        font-size: 1.1rem;
+        padding: 0 20px;
+    }
+    
+    .bouquet {
+        width: 300px;
+        height: 350px;
+    }
+    
+    .flower-head {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .flower-head .petal {
+        width: 20px;
+        height: 35px;
+    }
+    
+    .flower-head .center {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .stem {
+        height: 150px;
+        width: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .date {
+        font-size: 1.2rem;
+    }
+    
+    .message {
+        font-size: 1rem;
+    }
+    
+    .bouquet {
+        width: 250px;
+        height: 280px;
+    }
+    
+    .flower-head {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .flower-head .petal {
+        width: 18px;
+        height: 30px;
+    }
+    
+    .flower-head .center {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .stem {
+        height: 120px;
+        width: 6px;
+    }
+}
+/* ===== FIX POSICIONES FLORES + PAPEL ===== */
+
+/* 1) Evitar el “salto” de posición tras 1s
+   - Usamos una animación que respeta la rotación base de cada flor */
+.sunflower {
+  --tx: -50%;
+  --rot: 0deg;
+  animation: sway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Rotación base por flor (se mantiene estable) */
+.left-sunflower  { --rot: -15deg; left: 38%; transform: translateX(var(--tx)) rotate(var(--rot)); }
+.center-sunflower{ --rot:   0deg; left: 50%; transform: translateX(var(--tx)) rotate(var(--rot)); }
+.right-sunflower { --rot:  15deg; left: 62%; transform: translateX(var(--tx)) rotate(var(--rot)); }
+.back-sunflower  { --rot:   0deg; left: 50%; top: 90px; transform: translateX(var(--tx)) rotate(var(--rot)) scale(0.75); }
+
+/* Suave balanceo sin modificar la base */
+@keyframes sway {
+  0%,100% { transform: translateX(var(--tx)) rotate(var(--rot)); }
+  50%     { transform: translateX(var(--tx)) rotate(calc(var(--rot) + 2deg)); }
+}
+
+/* 2) Semilla (centro) bien centrada dentro de los pétalos */
+.flower-head .center {
+  bottom: 26px;              /* antes usaba 50% y quedaba desfasada */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+}
+
+/* 3) Papel del ramo abrazando los tallos */
+.bouquet-wrapper { height: 320px; }   /* un poco más alto para acomodar */
+.bouquet-wrapper::before {            /* capa superior del papel */
+  bottom: 20px;                       /* sube el papel para “envolver” */
+}
+.bouquet-wrapper::after {             /* sombra/fondo del papel */
+  bottom: 12px;
+}
+/* Centrar perfectamente la “semilla” del girasol */
+.flower-head .center{
+  top: 50%;
+  left: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* ↓↓↓ Ajustes finos de papel y listones ↓↓↓ */
+
+/* Papel del ramo 0.6 cm más abajo (~23px) */
+.bouquet-wrapper::before { bottom: 92px !important; } /* antes 115px */
+.bouquet-wrapper::after  { bottom: 84px !important; } /* antes 107px */
+
+/* ===== Colocar ramos detrás del papel ===== */
+.stem        { z-index: 5 !important; }
+.leaves      { z-index: 6 !important; }
+.flower-head { z-index: 7 !important; }
+
+/* Papel por encima de los ramos */
+.bouquet-wrapper::before { z-index: 30 !important; } /* cara superior del papel */
+.bouquet-wrapper::after  { z-index: 25 !important; } /* fondo/sombra del papel */
+
+/* ===== Listón inferior (sobre el papel, parte baja) ===== */
+.ribbon {
+  bottom: 35px !important;   /* coloca la barra dentro del papel, abajo */
+  z-index: 40 !important;
+}
+.ribbon-tie { z-index: 41 !important; }
+
+/* ===== Listón superior (en el borde superior del papel) =====
+   El papel ::after mide 120px de alto y está a 84px del fondo;
+   su borde superior queda a 84px + 120px = 204px desde abajo. */
+.bouquet-container::before {
+  top: auto !important;
+  bottom: 204px !important;  /* barra superior justo en el borde del papel */
+  z-index: 40 !important;
+}
+.bouquet-container::after {
+  top: auto !important;
+  bottom: 212px !important;  /* botón/“perilla” del listón */
+  z-index: 41 !important;
+}
+/* Quitar el listón de abajo */
+.ribbon,
+.ribbon-tie {
+  display: none !important;
+}
